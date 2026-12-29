@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alif Motors Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
+header{background:#142b4a;color:white;padding:20px}
+header h2{margin:0}
+header p{margin:7px 0 0;color:#cbd5e1}
+nav{display:flex;overflow-x:auto;background:white;padding:10px;gap:8px}
+nav button{border:0;background:#eaf0f8;padding:12px;border-radius:8px;white-space:nowrap}
+main{padding:16px;max-width:1000px;margin:auto}
+h3{margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px #0000000b}
+.card small{color:#667085}
+.card strong{display:block;font-size:22px;margin-top:12px;color:#173b65}
+.panel{background:white;padding:18px;border-radius:12px;margin-top:16px}
+button{cursor:pointer}
+.action{background:#173b65;color:white;border:0;padding:12px 16px;border-radius:8px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3dc;border-radius:7px}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#777;padding:25px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h2>ALIF MOTORS</h2>
+<p>ওয়ার্কশপ ও পার্টস ম্যানেজমেন্ট</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">ড্যাশবোর্ড</button>
+<button onclick="showPage('customers')">গ্রাহক</button>
+<button onclick="showPage('vehicles')">গাড়ি</button>
+<button onclick="showPage('jobs')">জব কার্ড</button>
+<button onclick="showPage('parts')">পার্টস</button>
+<button onclick="showPage('staff')">স্টাফ</button>
+<button onclick="showPage('accounts')">হিসাব</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<h3>ড্যাশবোর্ড</h3>
+<p>Alif Motors Management-এ স্বাগতম।</p>
+<div class="cards">
+<div class="card"><small>মোট গ্রাহক</small><strong>০</strong></div>
+<div class="card"><small>চলমান জব কার্ড</small><strong>০</strong></div>
+<div class="card"><small>মোট পার্টস</small><strong>০</strong></div>
+<div class="card"><small>আজকের আয়</small><strong>৳ ০</strong></div>
+</div>
+<div class="panel">
+<h3>ম্যানেজমেন্ট সিস্টেম</h3>
+<p>গ্রাহক, গাড়ি, সার্ভিস, পার্টস এবং হিসাব একই জায়গায় পরিচালনা করুন।</p>
+</div>
+</section>
+
+<section id="customers" class="page">
+<h3>গ্রাহক ব্যবস্থাপনা</h3>
+<div class="panel">
+<input placeholder="গ্রাহকের নাম">
+<input placeholder="মোবাইল নম্বর">
+<input placeholder="ঠিকানা">
+<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর তথ্য সংরক্ষণ চালু হবে')">গ্রাহক যোগ করুন</button>
+</div>
+</section>
+
+<section id="vehicles" class="page">
+<h3>গাড়ি ব্যবস্থাপনা</h3>
+<div class="panel">
+<input placeholder="গাড়ির রেজিস্ট্রেশন নম্বর">
+<input placeholder="গাড়ির ব্র্যান্ড ও মডেল">
+<input placeholder="গাড়ির ধরন">
+<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর তথ্য সংরক্ষণ চালু হবে')">গাড়ি যোগ করুন</button>
+</div>
+</section>
+
+<section id="jobs" class="page">
+<h3>জব কার্ড</h3>
+<div class="panel">
+<input placeholder="গাড়ির নম্বর">
+<input placeholder="কাজের বিবরণ">
+<input type="number" placeholder="সার্ভিস চার্জ">
+<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর জব কার্ড চালু হবে')">জব কার্ড তৈরি</button>
+</div>
+</section>
+
+<section id="parts" class="page">
+<h3>পার্টস ইনভেন্টরি</h3>
+<div class="panel">
+<input placeholder="পার্টসের নাম">
+<input placeholder="পার্টস কোড">
+<input type="number" placeholder="ক্রয়মূল্য">
+<input type="number" placeholder="বিক্রয়মূল্য">
+<input type="number" placeholder="স্টক পরিমাণ">
+<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর স্টক সংরক্ষণ চালু হবে')">পার্টস যোগ করুন</button>
+</div>
+</section>
+
+<section id="staff" class="page">
+<h3>স্টাফ ব্যবস্থাপনা</h3>
+<div class="panel">
+<input placeholder="স্টাফের নাম">
+<input placeholder="পদবি">
+<input type="number" placeholder="মাসিক বেতন">
+<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর স্টাফ সংরক্ষণ চালু হবে')">স্টাফ যোগ করুন</button>
+</div>
+</section>
+
+<section id="accounts" class="page">
+<h3>আয়-ব্যয়ের হিসাব</h3>
+<div class="cards">
+<div class="card"><small>মোট আয়</small><strong>৳ ০</strong></div>
+<div class="card"><small>মোট খরচ</small><strong>৳ ০</strong></div>
+<div class="card"><small>নিট লাভ</small><strong>৳ ০</strong></div>
+</div>
+<div class="panel">
+<p>প্রকৃত হিসাব ও লাভ-ক্ষতি দেখানোর জন্য ডেটাবেজ ও হিসাবের নিয়ম সংযুক্ত করা হবে।</p>
+</div>
+</section>
+</main>
+
+<footer>Alif Motors Management © 2026</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

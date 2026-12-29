@@ -3,30 +3,24 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alif Motors Management</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202b3c}
-header{background:#142b4a;color:white;padding:20px}
-header h2{margin:0}
-header p{margin:7px 0 0;color:#cbd5e1}
-nav{display:flex;overflow-x:auto;background:white;padding:10px;gap:8px}
-nav button{border:0;background:#eaf0f8;padding:12px;border-radius:8px;white-space:nowrap}
-main{padding:16px;max-width:1000px;margin:auto}
-h3{margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px #0000000b}
-.card small{color:#667085}
-.card strong{display:block;font-size:22px;margin-top:12px;color:#173b65}
-.panel{background:white;padding:18px;border-radius:12px;margin-top:16px}
-button{cursor:pointer}
-.action{background:#173b65;color:white;border:0;padding:12px 16px;border-radius:8px}
-input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccd3dc;border-radius:7px}
-.page{display:none}
-.page.active{display:block}
-footer{text-align:center;color:#777;padding:25px}
-@media(min-width:700px){.cards{grid-template-columns:repeat(4,1fr)}}
+body{margin:0;background:#202124;color:#eee;font-family:Arial,sans-serif}
+header{background:#142b4a;padding:22px}
+header h2{margin:0;font-size:27px}
+header p{margin-bottom:0;color:#cbd5e1}
+main{max-width:700px;margin:auto;padding:18px}
+.panel{background:#111;padding:20px;border-radius:15px;margin:16px 0}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:16px}
+input{background:#222;color:white;border:1px solid #555}
+button{background:#1765b5;color:white;border:0;font-weight:bold}
+.secondary{background:#444}
+small{color:#bbb}
+.customer{border-bottom:1px solid #444;padding:12px 0}
+.hidden{display:none}
 </style>
 </head>
 <body>
@@ -34,106 +28,104 @@ footer{text-align:center;color:#777;padding:25px}
 <h2>ALIF MOTORS</h2>
 <p>ওয়ার্কশপ ও পার্টস ম্যানেজমেন্ট</p>
 </header>
-
-<nav>
-<button onclick="showPage('home')">ড্যাশবোর্ড</button>
-<button onclick="showPage('customers')">গ্রাহক</button>
-<button onclick="showPage('vehicles')">গাড়ি</button>
-<button onclick="showPage('jobs')">জব কার্ড</button>
-<button onclick="showPage('parts')">পার্টস</button>
-<button onclick="showPage('staff')">স্টাফ</button>
-<button onclick="showPage('accounts')">হিসাব</button>
-</nav>
-
 <main>
-<section id="home" class="page active">
-<h3>ড্যাশবোর্ড</h3>
-<p>Alif Motors Management-এ স্বাগতম।</p>
-<div class="cards">
-<div class="card"><small>মোট গ্রাহক</small><strong>০</strong></div>
-<div class="card"><small>চলমান জব কার্ড</small><strong>০</strong></div>
-<div class="card"><small>মোট পার্টস</small><strong>০</strong></div>
-<div class="card"><small>আজকের আয়</small><strong>৳ ০</strong></div>
-</div>
-<div class="panel">
-<h3>ম্যানেজমেন্ট সিস্টেম</h3>
-<p>গ্রাহক, গাড়ি, সার্ভিস, পার্টস এবং হিসাব একই জায়গায় পরিচালনা করুন।</p>
-</div>
+<section id="login" class="panel">
+<h3>লগইন / অ্যাকাউন্ট তৈরি</h3>
+<input id="email" type="email" placeholder="ইমেইল">
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="signIn()">লগইন</button>
+<button class="secondary" onclick="signUp()">নতুন অ্যাকাউন্ট তৈরি</button>
+<p id="message"></p>
 </section>
 
-<section id="customers" class="page">
+<section id="app" class="hidden">
+<div class="panel">
 <h3>গ্রাহক ব্যবস্থাপনা</h3>
-<div class="panel">
-<input placeholder="গ্রাহকের নাম">
-<input placeholder="মোবাইল নম্বর">
-<input placeholder="ঠিকানা">
-<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর তথ্য সংরক্ষণ চালু হবে')">গ্রাহক যোগ করুন</button>
-</div>
-</section>
-
-<section id="vehicles" class="page">
-<h3>গাড়ি ব্যবস্থাপনা</h3>
-<div class="panel">
-<input placeholder="গাড়ির রেজিস্ট্রেশন নম্বর">
-<input placeholder="গাড়ির ব্র্যান্ড ও মডেল">
-<input placeholder="গাড়ির ধরন">
-<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর তথ্য সংরক্ষণ চালু হবে')">গাড়ি যোগ করুন</button>
-</div>
-</section>
-
-<section id="jobs" class="page">
-<h3>জব কার্ড</h3>
-<div class="panel">
-<input placeholder="গাড়ির নম্বর">
-<input placeholder="কাজের বিবরণ">
-<input type="number" placeholder="সার্ভিস চার্জ">
-<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর জব কার্ড চালু হবে')">জব কার্ড তৈরি</button>
-</div>
-</section>
-
-<section id="parts" class="page">
-<h3>পার্টস ইনভেন্টরি</h3>
-<div class="panel">
-<input placeholder="পার্টসের নাম">
-<input placeholder="পার্টস কোড">
-<input type="number" placeholder="ক্রয়মূল্য">
-<input type="number" placeholder="বিক্রয়মূল্য">
-<input type="number" placeholder="স্টক পরিমাণ">
-<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর স্টক সংরক্ষণ চালু হবে')">পার্টস যোগ করুন</button>
-</div>
-</section>
-
-<section id="staff" class="page">
-<h3>স্টাফ ব্যবস্থাপনা</h3>
-<div class="panel">
-<input placeholder="স্টাফের নাম">
-<input placeholder="পদবি">
-<input type="number" placeholder="মাসিক বেতন">
-<button class="action" onclick="alert('ডেটাবেজ সংযোগের পর স্টাফ সংরক্ষণ চালু হবে')">স্টাফ যোগ করুন</button>
-</div>
-</section>
-
-<section id="accounts" class="page">
-<h3>আয়-ব্যয়ের হিসাব</h3>
-<div class="cards">
-<div class="card"><small>মোট আয়</small><strong>৳ ০</strong></div>
-<div class="card"><small>মোট খরচ</small><strong>৳ ০</strong></div>
-<div class="card"><small>নিট লাভ</small><strong>৳ ০</strong></div>
+<input id="name" placeholder="গ্রাহকের নাম">
+<input id="phone" placeholder="মোবাইল নম্বর">
+<input id="address" placeholder="ঠিকানা">
+<button onclick="addCustomer()">গ্রাহক সংরক্ষণ করুন</button>
 </div>
 <div class="panel">
-<p>প্রকৃত হিসাব ও লাভ-ক্ষতি দেখানোর জন্য ডেটাবেজ ও হিসাবের নিয়ম সংযুক্ত করা হবে।</p>
+<h3>গ্রাহক তালিকা</h3>
+<div id="customers">লোড হচ্ছে...</div>
 </div>
+<button class="secondary" onclick="signOut()">লগআউট</button>
 </section>
 </main>
 
-<footer>Alif Motors Management © 2026</footer>
-
 <script>
-function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function signIn(){
+ const {error}=await db.auth.signInWithPassword({
+  email:email.value.trim(),
+  password:password.value
+ });
+ message.textContent=error?error.message:"";
 }
+
+async function signUp(){
+ const {error}=await db.auth.signUp({
+  email:email.value.trim(),
+  password:password.value
+ });
+ message.textContent=error?error.message:"অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করুন।";
+}
+
+async function signOut(){
+ await db.auth.signOut();
+}
+
+async function loadCustomers(){
+ const box=document.getElementById("customers");
+ box.textContent="লোড হচ্ছে...";
+ const {data,error}=await db.from("customers")
+  .select("id,name,phone,address")
+  .order("created_at",{ascending:false});
+ if(error){box.textContent=error.message;return;}
+ box.replaceChildren();
+ if(!data.length){box.textContent="এখনো কোনো গ্রাহক নেই।";return;}
+ data.forEach(c=>{
+  const item=document.createElement("div");
+  item.className="customer";
+  const title=document.createElement("strong");
+  title.textContent=c.name;
+  const details=document.createElement("p");
+  details.textContent=(c.phone||"")+
+   (c.address?" | "+c.address:"");
+  item.append(title,details);
+  box.append(item);
+ });
+}
+
+async function addCustomer(){
+ const n=document.getElementById("name").value.trim();
+ const p=document.getElementById("phone").value.trim();
+ const a=document.getElementById("address").value.trim();
+ if(!n){alert("গ্রাহকের নাম লিখুন");return;}
+ const {error}=await db.from("customers").insert({
+  name:n,phone:p,address:a
+ });
+ if(error){alert(error.message);return;}
+ document.getElementById("name").value="";
+ document.getElementById("phone").value="";
+ document.getElementById("address").value="";
+ await loadCustomers();
+ alert("গ্রাহক সংরক্ষণ হয়েছে");
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ document.getElementById("login").classList.toggle("hidden",!!session);
+ document.getElementById("app").classList.toggle("hidden",!session);
+ if(session) loadCustomers();
+});
 </script>
 </body>
 </html>
